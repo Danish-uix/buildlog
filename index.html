@@ -1,0 +1,1337 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Build Log — Projects, Experiments &amp; Lessons Learned&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://code.iconify.design/3/3.1.0/iconify.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>off: '#F5F5F0',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>off2: '#EBEAE4',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>charcoal: '#2D2D2D',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>muted: '#6B6B6B',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dim: '#9A9A9A',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>neon: '#39FF14',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>neonDark: '#2BCC10',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>neonGlow: 'rgba(57,255,20,0.12)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>neonGlowStrong: 'rgba(57,255,20,0.25)',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Inter', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>mono: ['JetBrains Mono', 'monospace'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { background: #F5F5F0; color: #2D2D2D; font-family: 'Inter', sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::selection { background: rgba(57,255,20,0.3); color: #2D2D2D; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar { width: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track { background: #F5F5F0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 3px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb:hover { background: #39FF14; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeInUp {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(24px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes countUp {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes pulseNeon {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { box-shadow: 0 0 0 0 rgba(57,255,20,0.4); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { box-shadow: 0 0 0 8px rgba(57,255,20,0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes blink {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { opacity: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes slideInRight {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateX(30px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateX(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes scanline {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: translateY(-100%); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: translateY(100vh); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-in { animation: fadeInUp 0.6s cubic-bezier(0.16,1,0.3,1) both; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delay-100 { animation-delay: 100ms; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delay-200 { animation-delay: 200ms; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delay-300 { animation-delay: 300ms; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delay-400 { animation-delay: 400ms; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delay-500 { animation-delay: 500ms; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timeline-line {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 23px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(to bottom, #39FF14, #D4D4D4 30%, transparent);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timeline-dot {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #F5F5F0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timeline-item:hover .timeline-dot {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 12px rgba(57,255,20,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.neon-border {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(57,255,20,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.neon-border:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: rgba(57,255,20,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 20px rgba(57,255,20,0.08);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.metric-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.metric-card::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0; left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%; height: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(to right, transparent, #39FF14, transparent);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.metric-card:hover::after { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status-shipped { background: rgba(57,255,20,0.15); color: #2BCC10; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status-building { background: rgba(255,183,77,0.15); color: #D4880F; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status-experiment { background: rgba(130,130,255,0.15); color: #6060DD; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status-archived { background: rgba(160,160,160,0.15); color: #888; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.changelog-entry { border-left: 2px solid transparent; transition: all 0.3s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.changelog-entry:hover { border-left-color: #39FF14; background: rgba(57,255,20,0.03); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.toast {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; bottom: 24px; right: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 14px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #2D2D2D;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'JetBrains Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(100px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.4s cubic-bezier(0.16,1,0.3,1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 9999;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.toast.show { transform: translateY(0); opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-link { position: relative; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-link::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: -2px; left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 0; height: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: width 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-link:hover::after { width: 100%; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.project-card-img {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.project-card-img img {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.project-card:hover .project-card-img img {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.glow-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.glow-btn::before {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>inset: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, rgba(57,255,20,0.2), transparent 60%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.glow-btn:hover::before { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.mobile-menu {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateX(100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.mobile-menu.open { transform: translateX(0); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.scroll-reveal {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(24px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.7s cubic-bezier(0.16,1,0.3,1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.scroll-reveal.visible {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="antialiased"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Toast --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="toast" class="toast"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="fixed top-0 left-0 right-0 z-50 bg-off/80 backdrop-blur-xl border-b border-black/[0.06]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" class="flex items-center gap-2.5 group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-8 h-8 rounded-lg bg-charcoal flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="iconify text-neon text-sm" data-icon="lucide:terminal"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="font-mono font-semibold text-charcoal tracking-tight"&gt;Build Log&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="hidden md:flex items-center gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#timeline" class="nav-link text-sm text-muted hover:text-charcoal transition-colors"&gt;Timeline&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#projects" class="nav-link text-sm text-muted hover:text-charcoal transition-colors"&gt;Projects&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#updates" class="nav-link text-sm text-muted hover:text-charcoal transition-colors"&gt;Weekly Updates&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#metrics" class="nav-link text-sm text-muted hover:text-charcoal transition-colors"&gt;Metrics&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3 ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#subscribe" class="glow-btn bg-charcoal text-neon text-xs font-mono font-medium px-4 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-neonGlow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Subscribe</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://github.com" target="_blank" class="w-9 h-9 rounded-lg border border-black/[0.08] flex items-center justify-center text-muted hover:text-charcoal hover:border-neon/30 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-base" data-icon="lucide:github"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-black/[0.08]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="iconify text-charcoal text-lg" data-icon="lucide:menu"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Mobile Menu --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 w-72 bg-off z-50 shadow-2xl p-6 flex flex-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-between items-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-mono font-semibold text-charcoal"&gt;Menu&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="closeMenu" class="w-9 h-9 rounded-lg border border-black/[0.08] flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="iconify text-charcoal" data-icon="lucide:x"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#timeline" class="mobile-link text-lg text-charcoal font-medium py-2 border-b border-black/[0.06]"&gt;Timeline&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#projects" class="mobile-link text-lg text-charcoal font-medium py-2 border-b border-black/[0.06]"&gt;Projects&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#updates" class="mobile-link text-lg text-charcoal font-medium py-2 border-b border-black/[0.06]"&gt;Weekly Updates&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#metrics" class="mobile-link text-lg text-charcoal font-medium py-2 border-b border-black/[0.06]"&gt;Metrics&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mt-auto flex flex-col gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#subscribe" class="mobile-link glow-btn bg-charcoal text-neon text-sm font-mono font-medium px-4 py-3 rounded-lg text-center"&gt;Subscribe to Newsletter&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://github.com" target="_blank" class="flex items-center justify-center gap-2 text-sm text-muted border border-black/[0.08] rounded-lg py-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="iconify" data-icon="lucide:github"&gt;&lt;/span&gt; GitHub</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="menuOverlay" class="fixed inset-0 bg-charcoal/20 backdrop-blur-sm z-40 hidden"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Hero --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="pt-32 pb-16 md:pt-40 md:pb-20 px-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="animate-in flex items-center gap-2 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="w-2 h-2 rounded-full bg-neon" style="animation: pulseNeon 2s infinite;"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-mono text-xs text-muted uppercase tracking-widest"&gt;Building in public&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1 class="animate-in delay-100 text-4xl md:text-6xl font-semibold tracking-tight leading-[1.08] text-charcoal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Ship, learn,&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-neon"&gt;repeat.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="animate-in delay-200 mt-6 text-lg text-muted leading-relaxed max-w-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>A personal log of projects, experiments, and lessons learned while building products openly. No gatekeeping, just raw progress.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="animate-in delay-300 mt-8 flex flex-wrap gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#timeline" class="glow-btn bg-charcoal text-neon font-mono text-sm font-medium px-6 py-3 rounded-lg inline-flex items-center gap-2 transition-all hover:shadow-lg hover:shadow-neonGlow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-base" data-icon="lucide:arrow-down"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Read the Log</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#subscribe" class="border border-black/[0.1] text-charcoal font-mono text-sm font-medium px-6 py-3 rounded-lg inline-flex items-center gap-2 hover:border-neon/30 hover:text-neonDark transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-base" data-icon="lucide:mail"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Get Weekly Updates</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Quick stats strip --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="animate-in delay-400 mt-14 flex flex-wrap gap-6 md:gap-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-8 h-8 rounded-md bg-neonGlow flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-sm" data-icon="lucide:rocket"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-mono text-sm font-semibold text-charcoal"&gt;12&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-[11px] text-dim"&gt;Shipped&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-8 h-8 rounded-md bg-neonGlow flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-sm" data-icon="lucide:file-text"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-mono text-sm font-semibold text-charcoal"&gt;47&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-[11px] text-dim"&gt;Posts&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-8 h-8 rounded-md bg-neonGlow flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-sm" data-icon="lucide:calendar"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-mono text-sm font-semibold text-charcoal"&gt;18 mo&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-[11px] text-dim"&gt;Running&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-8 h-8 rounded-md bg-neonGlow flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-sm" data-icon="lucide:zap"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-mono text-sm font-semibold text-charcoal"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-[11px] text-dim"&gt;In Progress&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Timeline Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="timeline" class="py-16 px-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="scroll-reveal flex items-center gap-3 mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-10 h-10 rounded-lg bg-charcoal flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:activity"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-xl font-semibold tracking-tight text-charcoal"&gt;Timeline&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-dim font-mono mt-0.5"&gt;Latest activity &amp; milestones&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="relative pl-14 md:pl-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="timeline-line"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Timeline Item 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal timeline-item relative pb-10 group cursor-pointer" onclick="openProject('synthwave')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap items-center gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[11px] text-dim"&gt;Jun 14, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-shipped text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"&gt;Shipped&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-base font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;Synthwave Dashboard v2.0&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 leading-relaxed"&gt;Complete rewrite with real-time data streams, WebSocket integration, and a new dark mode that actually looks good.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Next.js&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;D3.js&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;WebSocket&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Vercel&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Timeline Item 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal timeline-item relative pb-10 group cursor-pointer" onclick="openProject('notecraft')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap items-center gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[11px] text-dim"&gt;Jun 7, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-building text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"&gt;Building&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-base font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;NoteCraft — Markdown笔记应用&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 leading-relaxed"&gt;Local-first markdown editor with bi-directional links, graph view, and plugin system. Inspired by Obsidian but simpler.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Rust&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Tauri&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;React&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;SQLite&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Timeline Item 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal timeline-item relative pb-10 group cursor-pointer" onclick="openProject('pixel')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap items-center gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[11px] text-dim"&gt;May 28, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-experiment text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"&gt;Experiment&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-base font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;Pixel Forge — AI Sprite Generator&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 leading-relaxed"&gt;Fine-tuned Stable Diffusion for 16x16 and 32x32 pixel art. Generates game-ready sprite sheets with palette constraints.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;SDXL&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;LoRA&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;FastAPI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Timeline Item 4 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal timeline-item relative pb-10 group cursor-pointer" onclick="openProject('cli')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap items-center gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[11px] text-dim"&gt;May 15, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-shipped text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"&gt;Shipped&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-base font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;shipit-cli — Release Automation Tool&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 leading-relaxed"&gt;CLI tool for semantic versioning, changelog generation, and multi-platform releases. Saved me 3 hours per release cycle.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Go&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Cobra&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;GitHub Actions&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Timeline Item 5 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal timeline-item relative pb-4 group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap items-center gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[11px] text-dim"&gt;Apr 30, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-archived text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"&gt;Lesson&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-base font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;Why I Killed My SaaS After 6 Months&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 leading-relaxed"&gt;Honest post-mortem on a micro-SaaS that got 200 signups but zero conversions. What went wrong and what I'd do differently.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Post-Mortem&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Business&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Lessons&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Projects Grid --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="projects" class="py-16 px-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="scroll-reveal flex items-center justify-between mb-10 flex-wrap gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 rounded-lg bg-charcoal flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:layers"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-xl font-semibold tracking-tight text-charcoal"&gt;Projects&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-dim font-mono mt-0.5"&gt;Everything I've built or am building&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-2" id="projectFilters"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-filter="all" class="filter-btn active font-mono text-[11px] px-3 py-1.5 rounded-lg border transition-all bg-charcoal text-neon border-charcoal"&gt;All&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-filter="shipped" class="filter-btn font-mono text-[11px] px-3 py-1.5 rounded-lg border transition-all border-black/[0.08] text-muted hover:border-neon/30"&gt;Shipped&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-filter="building" class="filter-btn font-mono text-[11px] px-3 py-1.5 rounded-lg border transition-all border-black/[0.08] text-muted hover:border-neon/30"&gt;Building&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-filter="experiment" class="filter-btn font-mono text-[11px] px-3 py-1.5 rounded-lg border transition-all border-black/[0.08] text-muted hover:border-neon/30"&gt;Experiments&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projectsGrid"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Project Card 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal project-card neon-border bg-white rounded-xl overflow-hidden group cursor-pointer transition-all hover:-translate-y-1" data-status="shipped" onclick="openProject('synthwave')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="project-card-img aspect-[16/10] bg-charcoal relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://picsum.photos/seed/synthwave-dash/600/375.jpg" alt="Synthwave Dashboard" class="w-full h-full object-cover opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-3 left-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-shipped text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm"&gt;Shipped&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;Synthwave Dashboard&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 line-clamp-2"&gt;Real-time analytics dashboard with WebSocket data streams and dark mode.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Next.js&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;D3.js&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;WebSocket&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 mt-4 pt-4 border-t border-black/[0.05]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:star"&gt;&lt;/span&gt; 234</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:git-fork"&gt;&lt;/span&gt; 18</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Project Card 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal project-card neon-border bg-white rounded-xl overflow-hidden group cursor-pointer transition-all hover:-translate-y-1" data-status="building" onclick="openProject('notecraft')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="project-card-img aspect-[16/10] bg-charcoal relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://picsum.photos/seed/notecraft-editor/600/375.jpg" alt="NoteCraft" class="w-full h-full object-cover opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-3 left-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-building text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm"&gt;Building&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;NoteCraft&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 line-clamp-2"&gt;Local-first markdown editor with bi-directional links and graph view.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Rust&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Tauri&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;React&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 mt-4 pt-4 border-t border-black/[0.05]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:star"&gt;&lt;/span&gt; 89</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:git-fork"&gt;&lt;/span&gt; 7</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Project Card 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal project-card neon-border bg-white rounded-xl overflow-hidden group cursor-pointer transition-all hover:-translate-y-1" data-status="experiment" onclick="openProject('pixel')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="project-card-img aspect-[16/10] bg-charcoal relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://picsum.photos/seed/pixel-forge-ai/600/375.jpg" alt="Pixel Forge" class="w-full h-full object-cover opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-3 left-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-experiment text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm"&gt;Experiment&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;Pixel Forge&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 line-clamp-2"&gt;AI-powered pixel art sprite generator with palette constraints.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;SDXL&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;FastAPI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 mt-4 pt-4 border-t border-black/[0.05]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:star"&gt;&lt;/span&gt; 156</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:git-fork"&gt;&lt;/span&gt; 12</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Project Card 4 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal project-card neon-border bg-white rounded-xl overflow-hidden group cursor-pointer transition-all hover:-translate-y-1" data-status="shipped" onclick="openProject('cli')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="project-card-img aspect-[16/10] bg-charcoal relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://picsum.photos/seed/shipit-cli-tool/600/375.jpg" alt="shipit-cli" class="w-full h-full object-cover opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-3 left-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-shipped text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm"&gt;Shipped&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;shipit-cli&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 line-clamp-2"&gt;Release automation with semantic versioning and changelog generation.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Go&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Cobra&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;GitHub Actions&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 mt-4 pt-4 border-t border-black/[0.05]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:star"&gt;&lt;/span&gt; 412</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:git-fork"&gt;&lt;/span&gt; 34</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Project Card 5 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal project-card neon-border bg-white rounded-xl overflow-hidden group cursor-pointer transition-all hover:-translate-y-1" data-status="building" onclick="openProject('flux')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="project-card-img aspect-[16/10] bg-charcoal relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://picsum.photos/seed/flux-state-lib/600/375.jpg" alt="Flux State" class="w-full h-full object-cover opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-3 left-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-building text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm"&gt;Building&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;Flux State&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 line-clamp-2"&gt;2KB reactive state management for vanilla JS. No framework lock-in.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;TypeScript&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Proxy API&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;2KB&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 mt-4 pt-4 border-t border-black/[0.05]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:star"&gt;&lt;/span&gt; 67</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:git-fork"&gt;&lt;/span&gt; 5</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Project Card 6 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal project-card neon-border bg-white rounded-xl overflow-hidden group cursor-pointer transition-all hover:-translate-y-1" data-status="experiment" onclick="openProject('wasm')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="project-card-img aspect-[16/10] bg-charcoal relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://picsum.photos/seed/wasm-image-proc/600/375.jpg" alt="WASM Image" class="w-full h-full object-cover opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-3 left-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="status-experiment text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm"&gt;Experiment&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-semibold text-charcoal group-hover:text-neonDark transition-colors"&gt;WASM Image Lab&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-muted mt-1.5 line-clamp-2"&gt;Browser-based image processing at native speed using WebAssembly.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-1.5 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Rust&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;WASM&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded"&gt;Workers&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 mt-4 pt-4 border-t border-black/[0.05]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:star"&gt;&lt;/span&gt; 45</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center gap-1 text-[11px] text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="iconify text-xs" data-icon="lucide:git-fork"&gt;&lt;/span&gt; 3</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Weekly Updates --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="updates" class="py-16 px-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="scroll-reveal flex items-center gap-3 mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-10 h-10 rounded-lg bg-charcoal flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:scroll-text"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-xl font-semibold tracking-tight text-charcoal"&gt;Weekly Updates&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-dim font-mono mt-0.5"&gt;Changelog-style progress reports&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Week 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="changelog-entry w-full text-left rounded-xl px-5 py-4 flex items-center justify-between gap-4 group" onclick="toggleChangelog(this)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-4 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-xs text-dim whitespace-nowrap"&gt;Week 24&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-sm font-medium text-charcoal truncate group-hover:text-neonDark transition-colors"&gt;Jun 10 – Jun 16, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-neonGlow text-neonDark px-2 py-0.5 rounded-full"&gt;5 changes&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="iconify text-muted text-sm transition-transform duration-300 changelog-arrow" data-icon="lucide:chevron-down"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="changelog-content hidden px-5 pb-5 pl-[88px] md:pl-[120px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white rounded-xl border border-black/[0.06] p-5 space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-neonGlow flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-neon text-[10px]" data-icon="lucide:plus"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Shipped Synthwave Dashboard v2.0 with real-time WebSocket streams&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;synthwave · shipped&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-neonGlow flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-neon text-[10px]" data-icon="lucide:plus"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Added bi-directional linking to NoteCraft editor&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;notecraft · feature&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-amber-100 flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-amber-600 text-[10px]" data-icon="lucide:wrench"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Fixed memory leak in Pixel Forge batch processing&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;pixel-forge · fix&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-blue-50 flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-blue-500 text-[10px]" data-icon="lucide:refresh-cw"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Migrated build log from Ghost to custom static site&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;infra · improvement&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-red-50 flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-red-400 text-[10px]" data-icon="lucide:minus"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Deprecated old REST API endpoints in Synthwave v1&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;synthwave · breaking&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Week 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="changelog-entry w-full text-left rounded-xl px-5 py-4 flex items-center justify-between gap-4 group" onclick="toggleChangelog(this)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-4 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-xs text-dim whitespace-nowrap"&gt;Week 23&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-sm font-medium text-charcoal truncate group-hover:text-neonDark transition-colors"&gt;Jun 3 – Jun 9, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded-full"&gt;3 changes&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="iconify text-muted text-sm transition-transform duration-300 changelog-arrow" data-icon="lucide:chevron-down"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="changelog-content hidden px-5 pb-5 pl-[88px] md:pl-[120px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white rounded-xl border border-black/[0.06] p-5 space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-neonGlow flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-neon text-[10px]" data-icon="lucide:plus"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Started NoteCraft project — set up Tauri + React scaffolding&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;notecraft · started&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-neonGlow flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-neon text-[10px]" data-icon="lucide:plus"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Published "Why I Killed My SaaS" blog post&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;blog · published&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-amber-100 flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-amber-600 text-[10px]" data-icon="lucide:wrench"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;shipit-cli: Fixed Windows path handling in release scripts&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;shipit-cli · fix&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Week 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="changelog-entry w-full text-left rounded-xl px-5 py-4 flex items-center justify-between gap-4 group" onclick="toggleChangelog(this)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-4 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-xs text-dim whitespace-nowrap"&gt;Week 22&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-sm font-medium text-charcoal truncate group-hover:text-neonDark transition-colors"&gt;May 27 – Jun 2, 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-mono text-[10px] bg-off2 text-muted px-2 py-0.5 rounded-full"&gt;4 changes&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="iconify text-muted text-sm transition-transform duration-300 changelog-arrow" data-icon="lucide:chevron-down"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="changelog-content hidden px-5 pb-5 pl-[88px] md:pl-[120px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white rounded-xl border border-black/[0.06] p-5 space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-neonGlow flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-neon text-[10px]" data-icon="lucide:plus"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Pixel Forge: Completed LoRA training on PICO-8 dataset&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;pixel-forge · milestone&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-neonGlow flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-neon text-[10px]" data-icon="lucide:plus"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Added sprite sheet export with palette quantization&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;pixel-forge · feature&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-blue-50 flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-blue-500 text-[10px]" data-icon="lucide:refresh-cw"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Synthwave: Rewrote chart rendering with D3 v7&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;synthwave · refactor&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="mt-1 w-5 h-5 rounded bg-amber-100 flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="iconify text-amber-600 text-[10px]" data-icon="lucide:wrench"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm text-charcoal"&gt;Fixed WebSocket reconnection logic in dashboard&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="block text-[11px] text-dim font-mono mt-0.5"&gt;synthwave · fix&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Open Metrics Panel --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="metrics" class="py-16 px-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="scroll-reveal flex items-center gap-3 mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-10 h-10 rounded-lg bg-charcoal flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:bar-chart-3"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-xl font-semibold tracking-tight text-charcoal"&gt;Open Metrics&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-dim font-mono mt-0.5"&gt;Transparent numbers — no vanity metrics&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-2 lg:grid-cols-4 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal metric-card neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:eye"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="font-mono text-[10px] text-neon bg-neonGlow px-2 py-0.5 rounded-full"&gt;+12% this month&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="font-mono text-3xl font-semibold text-charcoal metric-number" data-target="14832"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-muted mt-1"&gt;Monthly Visitors&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 h-10 flex items-end gap-[3px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:30%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:45%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:35%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:55%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:50%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:65%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:60%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:80%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:70%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:85%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neon rounded-sm" style="height:100%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:90%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal metric-card neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:mail-check"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="font-mono text-[10px] text-neon bg-neonGlow px-2 py-0.5 rounded-full"&gt;+8 this week&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="font-mono text-3xl font-semibold text-charcoal metric-number" data-target="1247"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-muted mt-1"&gt;Newsletter Subs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 h-10 flex items-end gap-[3px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:20%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:25%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:30%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:28%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:40%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:38%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:50%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:55%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:60%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:70%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:75%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neon rounded-sm" style="height:85%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal metric-card neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:rocket"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="font-mono text-[10px] text-neon bg-neonGlow px-2 py-0.5 rounded-full"&gt;+2 this month&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="font-mono text-3xl font-semibold text-charcoal metric-number" data-target="12"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-muted mt-1"&gt;Projects Shipped&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 flex flex-wrap gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-3 h-3 rounded-sm bg-neon"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="scroll-reveal metric-card neon-border bg-white rounded-xl p-5 transition-all hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-lg" data-icon="lucide:git-branch"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="font-mono text-[10px] text-dim bg-off2 px-2 py-0.5 rounded-full"&gt;all time&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="font-mono text-3xl font-semibold text-charcoal metric-number" data-target="1003"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-muted mt-1"&gt;GitHub Stars&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 h-10 flex items-end gap-[3px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:5%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:8%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:12%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:15%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:20%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:25%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:30%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:38%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:45%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:55%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neonGlow rounded-sm" style="height:70%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-neon rounded-sm" style="height:100%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CTA / Subscribe Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="subscribe" class="py-16 px-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="scroll-reveal relative overflow-hidden bg-charcoal rounded-2xl p-8 md:p-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Subtle grid pattern --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#39FF14 1px, transparent 1px), linear-gradient(90deg, #39FF14 1px, transparent 1px); background-size: 40px 40px;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Glow accent --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute -top-20 -right-20 w-60 h-60 bg-neon/10 rounded-full blur-[80px]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute -bottom-20 -left-20 w-40 h-40 bg-neon/5 rounded-full blur-[60px]"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative z-10 max-w-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-2 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="w-2 h-2 rounded-full bg-neon" style="animation: pulseNeon 2s infinite;"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="font-mono text-xs text-neon/70 uppercase tracking-widest"&gt;Newsletter&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl md:text-3xl font-semibold text-white tracking-tight leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Get the weekly build log&lt;br&gt;in your inbox</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-gray-400 mt-3 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Every Sunday: shipped projects, lessons learned, experiments that failed (or didn't), and links worth reading. No spam, unsubscribe anytime.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;form id="subscribeForm" class="mt-6 flex flex-col sm:flex-row gap-3" onsubmit="handleSubscribe(event)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="email" id="emailInput" placeholder="you@example.com" required</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 font-mono focus:outline-none focus:border-neon/50 focus:ring-1 focus:ring-neon/20 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="submit" class="glow-btn bg-neon text-charcoal font-mono text-sm font-semibold px-6 py-3 rounded-lg transition-all hover:shadow-lg hover:shadow-neon/20 whitespace-nowrap flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="iconify text-base" data-icon="lucide:send"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Subscribe</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-[11px] text-gray-600 mt-3 font-mono"&gt;Join 1,247 builders · Free forever&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- GitHub CTA --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="scroll-reveal mt-5 neon-border bg-white rounded-xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 rounded-lg bg-charcoal flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-white text-lg" data-icon="lucide:github"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-sm font-semibold text-charcoal"&gt;Follow on GitHub&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-muted"&gt;All projects are open source. Star, fork, or contribute.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="https://github.com" target="_blank" class="glow-btn border border-charcoal text-charcoal font-mono text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-charcoal hover:text-neon transition-all flex items-center gap-2 whitespace-nowrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="iconify text-base" data-icon="lucide:external-link"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>View GitHub</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Project Detail Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="projectModal" class="fixed inset-0 z-[100] hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute inset-0 bg-charcoal/50 backdrop-blur-sm" onclick="closeProject()"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute inset-y-0 right-0 w-full max-w-2xl bg-off shadow-2xl overflow-y-auto" style="animation: slideInRight 0.35s cubic-bezier(0.16,1,0.3,1) both;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="sticky top-0 bg-off/90 backdrop-blur-xl z-10 px-6 py-4 flex items-center justify-between border-b border-black/[0.06]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="font-mono text-xs text-muted uppercase tracking-widest" id="modalStatus"&gt;Project Details&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeProject()" class="w-8 h-8 rounded-lg border border-black/[0.08] flex items-center justify-center hover:border-neon/30 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="iconify text-charcoal" data-icon="lucide:x"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-6" id="modalContent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Filled dynamically --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="border-t border-black/[0.06] py-10 px-5 mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col md:flex-row items-center justify-between gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-7 h-7 rounded-md bg-charcoal flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon text-xs" data-icon="lucide:terminal"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-mono text-sm font-semibold text-charcoal"&gt;Build Log&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-mono text-xs text-dim"&gt;© 2025&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://github.com" target="_blank" class="text-muted hover:text-charcoal transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-lg" data-icon="lucide:github"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://twitter.com" target="_blank" class="text-muted hover:text-charcoal transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-lg" data-icon="lucide:twitter"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://youtube.com" target="_blank" class="text-muted hover:text-charcoal transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-lg" data-icon="lucide:youtube"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="mailto:hello@buildlog.dev" class="text-muted hover:text-charcoal transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-lg" data-icon="lucide:mail"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-4 text-[11px] font-mono text-dim"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="hover:text-charcoal transition-colors"&gt;MIT License&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-black/10"&gt;·&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="hover:text-charcoal transition-colors"&gt;RSS Feed&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-black/10"&gt;·&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="mailto:hello@buildlog.dev" class="hover:text-charcoal transition-colors"&gt;Contact&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-[11px] font-mono text-dim/60"&gt;Built with obsession. No tracking, no analytics, no BS.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Mobile menu</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const menuBtn = document.getElementById('menuBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const closeMenuBtn = document.getElementById('closeMenu');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mobileMenu = document.getElementById('mobileMenu');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const menuOverlay = document.getElementById('menuOverlay');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openMenu() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mobileMenu.classList.add('open');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>menuOverlay.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = 'hidden';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeMenu() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mobileMenu.classList.remove('open');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>menuOverlay.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>menuBtn.addEventListener('click', openMenu);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>closeMenuBtn.addEventListener('click', closeMenu);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>menuOverlay.addEventListener('click', closeMenu);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.mobile-link').forEach(link =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>link.addEventListener('click', closeMenu);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Toast</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showToast(msg) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const t = document.getElementById('toast');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>t.textContent = msg;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>t.classList.add('show');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; t.classList.remove('show'), 3000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Subscribe</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleSubscribe(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const email = document.getElementById('emailInput').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (email) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast(`✓ Subscribed: ${email}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('emailInput').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Changelog toggle</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleChangelog(btn) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = btn.nextElementSibling;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const arrow = btn.querySelector('.changelog-arrow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isOpen = !content.classList.contains('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Close all others</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.changelog-content').forEach(c =&gt; c.classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.changelog-arrow').forEach(a =&gt; a.style.transform = '');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isOpen) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>arrow.style.transform = 'rotate(180deg)';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Project filter</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('projectFilters').addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btn = e.target.closest('.filter-btn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!btn) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filter = btn.dataset.filter;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.filter-btn').forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>b.classList.remove('active', 'bg-charcoal', 'text-neon', 'border-charcoal');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>b.classList.add('border-black/[0.08]', 'text-muted');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.classList.add('active', 'bg-charcoal', 'text-neon', 'border-charcoal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.classList.remove('border-black/[0.08]', 'text-muted');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.project-card').forEach(card =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (filter === 'all' || card.dataset.status === filter) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>card.style.display = '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>card.style.animation = 'fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1) both';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>card.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Project modal</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const projectData = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>synthwave: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status: 'Shipped', statusClass: 'status-shipped',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: 'Synthwave Dashboard v2.0',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>desc: 'A complete rewrite of my analytics dashboard. Real-time data visualization using WebSockets, D3.js for custom charts, and a dark mode that doesn\'t look like every other dark mode.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: 'https://picsum.photos/seed/synthwave-dash-detail/800/450.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>stack: ['Next.js 14', 'D3.js v7', 'WebSocket', 'Tailwind CSS', 'Vercel', 'Upstash'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>links: { demo: '#', github: '#' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeline: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Mar 2025', event: 'Started v2 rewrite from scratch' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Apr 2025', event: 'WebSocket integration with live data' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Custom D3 chart components done' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Jun 2025', event: 'v2.0 shipped to production' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessons: 'Don\'t over-engineer chart abstractions. Start with specific charts, generalize only when you have 3+ similar ones.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>notecraft: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status: 'Building', statusClass: 'status-building',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: 'NoteCraft — Markdown Notes',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>desc: 'A local-first markdown editor inspired by Obsidian but simpler. Features bi-directional links, a graph view, and a plugin system built on Tauri for native performance.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: 'https://picsum.photos/seed/notecraft-detail/800/450.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>stack: ['Rust', 'Tauri v2', 'React 18', 'SQLite', 'CodeMirror 6', 'D3.js (graph)'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>links: { github: '#' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeline: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Jun 2025', event: 'Project started, Tauri + React scaffolding' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Jun 2025', event: 'Markdown editing with CodeMirror working' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'In Progress', event: 'Bi-directional link parsing &amp; graph view' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessons: 'Tauri\'s IPC layer is fast but debugging Rust panics from JS is painful. Invest in good error boundaries early.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pixel: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status: 'Experiment', statusClass: 'status-experiment',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: 'Pixel Forge — AI Sprite Generator',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>desc: 'Fine-tuned Stable Diffusion XL on a curated dataset of pixel art sprites (PICO-8, Game Boy, custom palettes). Generates 16x16 and 32x32 sprites with strict palette constraints and exports sprite sheets.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: 'https://picsum.photos/seed/pixel-forge-detail/800/450.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>stack: ['Python', 'SDXL', 'LoRA', 'FastAPI', 'React (frontend)', 'Cloudflare Workers'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>links: { demo: '#', github: '#' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeline: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Dataset curation — 10K labeled sprites' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'LoRA training completed' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Palette constraint system implemented' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Jun 2025', event: 'Batch processing + sprite sheet export' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessons: 'Palette-constrained generation is harder than it looks. Post-processing quantization works better than trying to constrain the model directly.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cli: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status: 'Shipped', statusClass: 'status-shipped',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: 'shipit-cli — Release Automation',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>desc: 'A Go CLI tool that handles semantic versioning, conventional commit parsing, changelog generation, and multi-platform binary releases. Integrates with GitHub Actions for fully automated release pipelines.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: 'https://picsum.photos/seed/shipit-cli-detail/800/450.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>stack: ['Go', 'Cobra', 'GitHub Actions', 'Homebrew Tap', 'Semantic Versioning'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>links: { github: '#' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeline: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Apr 2025', event: 'Initial release — version &amp; changelog only' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Added multi-platform build support' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Homebrew tap integration' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Windows path fix, reached 400+ stars' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessons: 'Writing CLIs in Go is genuinely delightful. Cobra\'s composability makes adding subcommands trivial. Ship the MVP fast, add platforms later.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flux: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status: 'Building', statusClass: 'status-building',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: 'Flux State — 2KB Reactive Store',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>desc: 'A reactive state management library for vanilla JavaScript using the Proxy API. Zero dependencies, 2KB gzipped, framework-agnostic. Inspired by Solid.js signals but standalone.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: 'https://picsum.photos/seed/flux-state-detail/800/450.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>stack: ['TypeScript', 'Proxy API', 'ES Modules', 'Vitest', 'Size Limit'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>links: { github: '#' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeline: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Core reactivity primitive built' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Jun 2025', event: 'Computed values &amp; effects working' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'In Progress', event: 'Devtools integration &amp; docs' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessons: 'The Proxy API is powerful but has edge cases with nested objects. Deep proxying kills performance — use shallow proxies with manual tracking.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>wasm: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status: 'Experiment', statusClass: 'status-experiment',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: 'WASM Image Lab',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>desc: 'Browser-based image processing running at native speed via WebAssembly. Implemented in Rust with WASM bindings. Covers blur, sharpen, color manipulation, and format conversion.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: 'https://picsum.photos/seed/wasm-image-detail/800/450.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>stack: ['Rust', 'WASM', 'Web Workers', 'Canvas API', 'wasm-bindgen'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>links: { github: '#' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeline: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'Apr 2025', event: 'Rust → WASM pipeline set up' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'May 2025', event: 'Core image operations working in workers' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ date: 'On Hold', event: 'Paused — exploring WebGPU instead' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessons: 'Web Workers + WASM is the right architecture for heavy computation. But WebGPU compute shaders might make WASM unnecessary for image processing in the near future.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openProject(key) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const p = projectData[key];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!p) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('projectModal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = document.getElementById('modalContent');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const statusEl = document.getElementById('modalStatus');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>statusEl.innerHTML = `&lt;span class="${p.statusClass} text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"&gt;${p.status}&lt;/span&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="rounded-xl overflow-hidden mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;img src="${p.img}" alt="${p.title}" class="w-full aspect-[16/10] object-cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-semibold tracking-tight text-charcoal"&gt;${p.title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm text-muted mt-3 leading-relaxed"&gt;${p.desc}&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-wrap gap-1.5 mt-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${p.stack.map(s =&gt; `&lt;span class="font-mono text-[11px] bg-off2 text-muted px-2.5 py-1 rounded-md"&gt;${s}&lt;/span&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-3 mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${p.links.demo ? `&lt;a href="${p.links.demo}" class="glow-btn bg-charcoal text-neon font-mono text-xs font-medium px-4 py-2.5 rounded-lg inline-flex items-center gap-2 transition-all"&gt;&lt;span class="iconify" data-icon="lucide:external-link"&gt;&lt;/span&gt; Live Demo&lt;/a&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${p.links.github ? `&lt;a href="${p.links.github}" class="border border-black/[0.1] text-charcoal font-mono text-xs font-medium px-4 py-2.5 rounded-lg inline-flex items-center gap-2 hover:border-neon/30 transition-all"&gt;&lt;span class="iconify" data-icon="lucide:github"&gt;&lt;/span&gt; Source Code&lt;/a&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-mono text-xs text-muted uppercase tracking-widest mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify text-neon" data-icon="lucide:git-commit-horizontal"&gt;&lt;/span&gt; Timeline</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${p.timeline.map(t =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="font-mono text-[11px] text-dim whitespace-nowrap pt-0.5 min-w-[80px]"&gt;${t.date}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="w-1.5 h-1.5 rounded-full bg-neon mt-[7px] shrink-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-sm text-charcoal"&gt;${t.event}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mt-8 bg-neonGlow rounded-xl p-5 border border-neon/10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-mono text-xs text-neonDark uppercase tracking-widest mb-2 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="iconify" data-icon="lucide:lightbulb"&gt;&lt;/span&gt; Key Lesson</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-charcoal leading-relaxed"&gt;${p.lessons}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = 'hidden';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeProject() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('projectModal').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.key === 'Escape') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeProject();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeMenu();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Scroll reveal</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const observer = new IntersectionObserver((entries) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entries.forEach((entry, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (entry.isIntersecting) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>entry.target.classList.add('visible');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}, i * 80);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>observer.unobserve(entry.target);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.scroll-reveal').forEach(el =&gt; observer.observe(el));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Metric counter animation</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let metricsCounted = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const metricsObserver = new IntersectionObserver((entries) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entries.forEach(entry =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (entry.isIntersecting &amp;&amp; !metricsCounted) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>metricsCounted = true;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('.metric-number').forEach(el =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const target = parseInt(el.dataset.target);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const duration = 1500;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const start = performance.now();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>function update(now) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const progress = Math.min((now - start) / duration, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const eased = 1 - Math.pow(1 - progress, 4);</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>el.textContent = Math.floor(target * eased).toLocaleString();</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>if (progress &lt; 1) requestAnimationFrame(update);</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>else el.textContent = target.toLocaleString();</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>requestAnimationFrame(update);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, { threshold: 0.3 });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const metricsSection = document.getElementById('metrics');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (metricsSection) metricsObserver.observe(metricsSection);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Smooth scroll for nav links</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('a[href^="#"]').forEach(a =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>a.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const target = document.querySelector(a.getAttribute('href'));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (target) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>target.scrollIntoView({ behavior: 'smooth', block: 'start' });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
